@@ -24,15 +24,26 @@ public class PosteoController {
     }
 
     @GetMapping("/{id}")
-    public Posteo ListaposteosID (@PathVariable Long id){
+    public Object ListaposteosID (@PathVariable Long id){
         return  posteoService.obtenerPorID(id);
     }
 
     @PostMapping ("/crear")
     public ResponseEntity <String> guardarPosteo (@RequestBody Posteo posteo){
         posteoService.guardarPosteo(posteo);
-        return ResponseEntity.ok("Posteo Guardado con exito :D");
+        return ResponseEntity.ok("Posteo Guardado con exito []~(￣▽￣)~*");
     }
 
+    @PutMapping ("/editar/{id}")
+    public ResponseEntity <String> editarPosteo (@PathVariable Long id, @RequestBody Posteo posteo){
+        posteoService.editarPosteo(id,posteo);
+        return ResponseEntity.ok("Posteo editado con exito []~(￣▽￣)~*");
+    }
+
+    @DeleteMapping ("/eliminar/{id}")
+    public ResponseEntity <String> eliminarPost (@PathVariable Long id ){
+        posteoService.eliminarPost(id);
+        return ResponseEntity.ok("Posteo eliminado con exito ");
+    }
 
 }
